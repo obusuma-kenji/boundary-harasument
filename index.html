@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>「その線、見えていますか？」〜「良かれと思って」を防ぐ職場の境界線〜</title>
+  <!-- Google Fonts: Noto Sans JP & Noto Serif JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F5',
+            creamDark: '#F2EEE7',
+            navy: '#1E3A5F',
+            navyLight: '#2E5280',
+            sage: '#2e8b57',
+            sageLight: '#E8F5EE',
+            terracotta: '#C84B4B',
+            terracottaLight: '#FBECEC',
+            gold: '#C59B27',
+            goldLight: '#FBF6E6',
+            ink: '#2B303A',
+            muted: '#64707D'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+            serif: ['"Noto Serif JP"', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #2B303A;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    /* Animated dotted boundary line */
+    .boundary-line {
+      background-image: linear-gradient(to right, #2e8b57 50%, rgba(255,255,255,0) 0%);
+      background-position: bottom;
+      background-size: 16px 3px;
+      background-repeat: repeat-x;
+      height: 3px;
+      transition: all 0.4s ease;
+    }
+
+    .boundary-line-glow {
+      box-shadow: 0 0 12px rgba(46, 139, 87, 0.4);
+      animation: pulseLine 3s ease-in-out infinite;
+    }
+
+    @keyframes pulseLine {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+
+    /* Smooth scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sage/20 selection:text-navy">
+
+  <!-- Header Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-navy/10 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="font-serif font-bold text-navy text-base sm:text-lg tracking-wide flex items-center gap-2">
+        <span class="inline-block w-3 h-3 rounded-full bg-sage"></span>
+        <span>職場の境界線（バウンダリー）</span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-navy/85">
+        <a href="#video-section" class="hover:text-sage transition">動画</a>
+        <a href="#audio-section" class="hover:text-sage transition">音声解説</a>
+        <a href="#boundaries" class="hover:text-sage transition">4つの境界</a>
+        <a href="#steps" class="hover:text-sage transition">4ステップ</a>
+        <a href="#materials" class="hover:text-sage transition">資料PDF</a>
+        <a href="#check" class="hover:text-sage transition">セルフチェック</a>
+      </nav>
+      <a href="#video-section" class="px-4 py-2 bg-navy text-white text-xs sm:text-sm font-bold rounded-full hover:bg-navyLight transition shadow-sm">
+        解説動画を見る
+      </a>
+    </div>
+  </header>
+
+  <!-- 1. Hero Section -->
+  <section class="relative pt-16 pb-20 md:pt-24 md:pb-28 overflow-hidden bg-gradient-to-b from-white to-cream">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center relative z-10">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-goldLight text-gold text-xs sm:text-sm font-bold tracking-wider mb-6 border border-gold/30">
+        心理学の「バウンダリー」で職場のハラスメントを減らす
+      </div>
+
+      <h1 class="font-serif font-bold text-navy leading-tight mb-6">
+        <span class="block text-3xl sm:text-5xl md:text-6xl tracking-tight mb-3">「その線、見えていますか？」</span>
+        <span class="block text-lg sm:text-2xl md:text-3xl text-sage font-medium">〜「良かれと思って」を防ぐ職場の境界線〜</span>
+      </h1>
+
+      <p class="max-w-2xl mx-auto text-base sm:text-lg text-muted leading-relaxed mb-10">
+        悪意のない踏み込みを防ぎ、安心して本音でつながるための<strong class="text-navy">「境界認識力」</strong>
+      </p>
+
+      <!-- Visual Motif: Animated Dotted Boundary Line -->
+      <div class="max-w-xl mx-auto mb-12 flex items-center gap-4 px-2">
+        <span class="text-xs font-bold text-navy/80 whitespace-nowrap">自分の領域</span>
+        <div class="flex-1 boundary-line boundary-line-glow rounded-full"></div>
+        <span class="text-xs font-bold text-sage whitespace-nowrap">相手の領域</span>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <a href="#video-section" class="w-full sm:w-auto px-6 py-3.5 bg-navy text-white font-bold rounded-full shadow-md hover:bg-navyLight hover:-translate-y-0.5 transition flex items-center justify-center gap-2">
+          <span>▶</span> 動画解説を見る
+        </a>
+        <a href="#audio-section" class="w-full sm:w-auto px-6 py-3.5 bg-sage text-white font-bold rounded-full shadow-md hover:opacity-90 hover:-translate-y-0.5 transition flex items-center justify-center gap-2">
+          <span>🎧</span> 音声解説を聴く
+        </a>
+        <a href="#materials" class="w-full sm:w-auto px-6 py-3.5 bg-white text-navy font-bold rounded-full border border-navy/20 shadow-sm hover:bg-creamDark transition flex items-center justify-center gap-2">
+          資料PDF一覧
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Video Section -->
+  <section id="video-section" class="py-16 md:py-24 bg-navy text-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal">
+      <div class="text-center mb-10">
+        <span class="text-gold text-xs sm:text-sm font-bold tracking-widest uppercase">VIDEO LECTURE</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">
+          動画解説：なぜバウンダリーが職場を救うのか
+        </h2>
+        <p class="text-white/75 mt-3 text-sm sm:text-base">
+          約6分43秒の解説動画です。右のチャプターボタンから見たい場面へすぐ移動できます。
+        </p>
+      </div>
+
+      <div class="bg-white/5 rounded-3xl p-4 sm:p-6 border border-white/15">
+        <div class="grid lg:grid-cols-3 gap-6 items-start">
+          <div class="lg:col-span-2">
+            <div class="relative rounded-2xl overflow-hidden bg-black aspect-video shadow-lg">
+              <video id="mainVideo" controls src="output_720p.mp4" class="w-full h-full object-contain"></video>
+            </div>
+            <p class="text-xs text-white/70 mt-3 flex items-center gap-1.5">
+              <span>※</span>
+              <span>同じフォルダに <code>output_720p.mp4</code> を配置するとそのまま再生されます。</span>
+            </p>
+          </div>
+
+          <div class="bg-white/10 rounded-2xl p-5">
+            <h3 class="font-bold text-base mb-4 border-b border-white/15 pb-2 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-gold"></span>
+              動画チャプター
+            </h3>
+            <ul class="space-y-2 text-sm">
+              <li>
+                <button onclick="jumpVideo(0)" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/15 transition flex items-center gap-3">
+                  <span class="font-mono text-xs bg-sage px-2 py-0.5 rounded text-white">0:00</span>
+                  <span>善意の罠（そんなつもりはなかった）</span>
+                </button>
+              </li>
+              <li>
+                <button onclick="jumpVideo(75)" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/15 transition flex items-center gap-3">
+                  <span class="font-mono text-xs bg-sage px-2 py-0.5 rounded text-white">1:15</span>
+                  <span>職場にある4つの境界線</span>
+                </button>
+              </li>
+              <li>
+                <button onclick="jumpVideo(190)" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/15 transition flex items-center gap-3">
+                  <span class="font-mono text-xs bg-sage px-2 py-0.5 rounded text-white">3:10</span>
+                  <span>防衛の沈黙（沈黙は同意ではない）</span>
+                </button>
+              </li>
+              <li>
+                <button onclick="jumpVideo(270)" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/15 transition flex items-center gap-3">
+                  <span class="font-mono text-xs bg-sage px-2 py-0.5 rounded text-white">4:30</span>
+                  <span>境界を守る4つのステップ</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Audio Section (Dedicated!) -->
+  <section id="audio-section" class="py-16 md:py-24 bg-sageLight border-y border-sage/20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal">
+      <div class="text-center mb-10">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-sage text-xs font-bold tracking-widest uppercase border border-sage/25">
+          <span>🎧</span> AUDIO DISCUSSION
+        </span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-navy mt-3">
+          音声解説：善意の指導が沈黙を生む境界線
+        </h2>
+        <p class="max-w-2xl mx-auto text-sm sm:text-base text-ink/85 leading-relaxed mt-4">
+          月曜の朝、疲れた様子の部下に声をかけたら急に黙り込まれてしまった——。相談現場の視点から、なぜ沈黙が起きたのか、4つの境界と4つのステップを対話形式でわかりやすく解説します。
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-sage/20">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-sage text-white flex items-center justify-center text-lg shadow-sm">
+              ♪
+            </div>
+            <div>
+              <p class="font-bold text-navy text-sm sm:text-base">善意の指導が沈黙を生む境界線.m4a</p>
+              <p class="text-xs text-muted">対話形式・職場相談の専門家と読み解くケーススタディ</p>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-sage bg-sageLight px-3 py-1 rounded-full self-start sm:self-center">
+            イヤホン推奨
+          </span>
+        </div>
+
+        <audio id="mainAudio" controls src="善意の指導が沈黙を生む境界線.m4a" style="width:100%" class="my-2"></audio>
+        <p class="text-xs text-muted mb-6">※ 同じフォルダに <code>善意の指導が沈黙を生む境界線.m4a</code> を配置するとそのまま再生されます。</p>
+
+        <!-- Highlight Topics Cards -->
+        <div class="pt-5 border-t border-navy/10">
+          <h3 class="text-xs font-bold text-navy/70 tracking-wider uppercase mb-3">聴きどころ・トピック一覧</h3>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-4 rounded-2xl bg-cream border border-navy/10">
+              <span class="inline-block text-xs font-bold text-sage mb-1">①</span>
+              <h4 class="font-bold text-navy text-sm mb-1">「悪意のない一言」の重さ</h4>
+              <p class="text-xs text-muted leading-relaxed">立場が上がるほど「今日中に」のひとことが命令に変わってしまう理由。</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-cream border border-navy/10">
+              <span class="inline-block text-xs font-bold text-sage mb-1">②</span>
+              <h4 class="font-bold text-navy text-sm mb-1">4つの境界の地図</h4>
+              <p class="text-xs text-muted leading-relaxed">身体・心理・役割・情報——適正な指導と越境を分ける明確な線引き。</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-cream border border-navy/10">
+              <span class="inline-block text-xs font-bold text-sage mb-1">③</span>
+              <h4 class="font-bold text-navy text-sm mb-1">沈黙は同意ではない</h4>
+              <p class="text-xs text-muted leading-relaxed">反論しない部下の内側で起きている「防衛の沈黙」とあきらめの心理。</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-cream border border-navy/10">
+              <span class="inline-block text-xs font-bold text-sage mb-1">④</span>
+              <h4 class="font-bold text-navy text-sm mb-1">気づく・たずねる・待つ・委ねる</h4>
+              <p class="text-xs text-muted leading-relaxed">部下の自律性を守り、安心して本音を話せる土台をつくる4つの動作。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Interactive 4 Boundaries Map -->
+  <section id="boundaries" class="py-16 md:py-24 bg-cream">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal">
+      <div class="text-center mb-10">
+        <span class="text-sage text-xs sm:text-sm font-bold tracking-widest uppercase">4 BOUNDARIES MAP</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2">
+          職場に潜む「4つの境界」
+        </h2>
+        <p class="text-muted mt-3 max-w-2xl mx-auto text-sm sm:text-base">
+          タブを切り替えて、「業務として踏み込んでよい範囲」と「相手の領域」を比較してみましょう。
+        </p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8" id="boundary-tabs">
+        <button data-tab="physical" class="tab-btn px-5 py-2.5 rounded-full text-sm font-bold transition bg-navy text-white shadow-sm">
+          ① 身体の境界
+        </button>
+        <button data-tab="psychological" class="tab-btn px-5 py-2.5 rounded-full text-sm font-bold transition bg-white text-navy border border-navy/15 hover:bg-creamDark">
+          ② 心理（人格）の境界
+        </button>
+        <button data-tab="role" class="tab-btn px-5 py-2.5 rounded-full text-sm font-bold transition bg-white text-navy border border-navy/15 hover:bg-creamDark">
+          ③ 役割の境界
+        </button>
+        <button data-tab="information" class="tab-btn px-5 py-2.5 rounded-full text-sm font-bold transition bg-white text-navy border border-navy/15 hover:bg-creamDark">
+          ④ 情報の境界
+        </button>
+      </div>
+
+      <!-- Tab Content Card -->
+      <div id="boundary-content" class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-navy/10 transition-all">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. The 4 Steps Section -->
+  <section id="steps" class="py-16 md:py-24 bg-white border-y border-navy/5">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal">
+      <div class="text-center mb-12">
+        <span class="text-sage text-xs sm:text-sm font-bold tracking-widest uppercase">4 STEPS TO STOP THE CYCLE</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2">
+          無礼の連鎖を断つ「4つのステップ」
+        </h2>
+        <p class="text-muted mt-3 max-w-2xl mx-auto text-sm sm:text-base">
+          それぞれにNG例（踏み込む会話）とOK例（言い換え）を対比しました。
+        </p>
+      </div>
+
+      <div class="space-y-6">
+        <!-- STEP 1 -->
+        <div class="rounded-2xl border border-navy/10 bg-cream p-6 sm:p-8">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span class="px-3 py-1 rounded-full bg-navy text-white text-xs font-bold">STEP 1</span>
+            <h3 class="font-serif text-2xl font-bold text-navy">気づく</h3>
+            <span class="text-sm text-muted">— 自分の立場と言葉の重さを点検する</span>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="bg-terracottaLight border border-terracotta/25 rounded-xl p-4">
+              <div class="text-xs font-bold text-terracotta mb-1">NG例（踏み込む会話）</div>
+              <p class="text-sm text-ink">「先週の資料、あれじゃ通らないよ。今日中に作り直して。顔色悪いけど、週末遊びすぎたんじゃないの？」</p>
+            </div>
+            <div class="bg-sageLight border border-sage/25 rounded-xl p-4">
+              <div class="text-xs font-bold text-sage mb-1">OK例（言い換え）</div>
+              <p class="text-sm text-ink">「おはよう。先週の資料のことで少し話したいんだけど、今日どこかで15分もらえるかな？」</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="rounded-2xl border border-navy/10 bg-cream p-6 sm:p-8">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span class="px-3 py-1 rounded-full bg-navy text-white text-xs font-bold">STEP 2</span>
+            <h3 class="font-serif text-2xl font-bold text-navy">たずねる</h3>
+            <span class="text-sm text-muted">— 想像で決めず、直接相手に聞く</span>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="bg-terracottaLight border border-terracotta/25 rounded-xl p-4">
+              <div class="text-xs font-bold text-terracotta mb-1">NG例（踏み込む会話）</div>
+              <p class="text-sm text-ink">「この構成だと結論が見えないんだよ。結論を最初に持ってきて、データは後ろにまとめて。」</p>
+            </div>
+            <div class="bg-sageLight border border-sage/25 rounded-xl p-4">
+              <div class="text-xs font-bold text-sage mb-1">OK例（言い換え）</div>
+              <p class="text-sm text-ink">「この資料、どこがいちばん伝えたいところ？私からひとつ気づいたことを話してもいい？」</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="rounded-2xl border border-navy/10 bg-cream p-6 sm:p-8">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span class="px-3 py-1 rounded-full bg-navy text-white text-xs font-bold">STEP 3</span>
+            <h3 class="font-serif text-2xl font-bold text-navy">待つ</h3>
+            <span class="text-sm text-muted">— 沈黙を同意とみなさず、時間と空間を渡す</span>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="bg-terracottaLight border border-terracotta/25 rounded-xl p-4">
+              <div class="text-xs font-bold text-terracotta mb-1">NG例（踏み込む会話）</div>
+              <p class="text-sm text-ink">「……何も言わないってことは、それでいいってことだね。じゃあ明日の朝までに頼むよ。」</p>
+            </div>
+            <div class="bg-sageLight border border-sage/25 rounded-xl p-4">
+              <div class="text-xs font-bold text-sage mb-1">OK例（言い換え）</div>
+              <p class="text-sm text-ink">「急に言われても考えがまとまらないよね。今すぐじゃなくていいから、午後にでも教えて。チャットでも大丈夫だよ。」</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="rounded-2xl border border-navy/10 bg-cream p-6 sm:p-8">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span class="px-3 py-1 rounded-full bg-navy text-white text-xs font-bold">STEP 4</span>
+            <h3 class="font-serif text-2xl font-bold text-navy">委ねる</h3>
+            <span class="text-sm text-muted">— 主導権を相手に返し、選択肢として手渡す</span>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="bg-terracottaLight border border-terracotta/25 rounded-xl p-4">
+              <div class="text-xs font-bold text-terracotta mb-1">NG例（踏み込む会話）</div>
+              <p class="text-sm text-ink">「いや、結論が先のほうが絶対いいって。悪いこと言わないから、私の言うとおりにしなよ。」</p>
+            </div>
+            <div class="bg-sageLight border border-sage/25 rounded-xl p-4">
+              <div class="text-xs font-bold text-sage mb-1">OK例（言い換え）</div>
+              <p class="text-sm text-ink">「お客様の要望を踏まえての判断なんだね。その構成でいこう。結論を小さく入れる手もあるけど、そこは任せるよ。」</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PDF Materials Section -->
+  <section id="materials" class="py-16 md:py-24 bg-cream">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal">
+      <div class="text-center mb-12">
+        <span class="text-gold text-xs sm:text-sm font-bold tracking-widest uppercase">PDF MATERIALS</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2">
+          ダウンロード・閲覧用PDF資料
+        </h2>
+        <p class="text-muted mt-3 text-sm sm:text-base">
+          別タブで開くほか、このページ上のプレビュー画面でも確認できます。
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- PDF 1 -->
+        <div class="bg-white rounded-2xl p-6 flex flex-col justify-between shadow-sm border border-navy/10">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-goldLight text-gold text-xs font-bold mb-3 border border-gold/25">15ページ・図解スライド資料</span>
+            <h3 class="font-serif font-bold text-lg text-navy mb-2">「良かれと思って」を防ぐ職場の境界線.pdf</h3>
+            <p class="text-sm text-muted mb-5">研修やチーム共有にそのまま使える、図解中心のプレゼンテーション資料です。</p>
+          </div>
+          <div class="flex flex-col gap-2">
+            <a href="「良かれと思って」を防ぐ職場の境界線.pdf" target="_blank" class="w-full py-2.5 text-center bg-navy text-white text-sm font-bold rounded-xl hover:bg-navyLight transition">
+              別タブでPDFを開く
+            </a>
+            <button onclick="openPdfModal('「良かれと思って」を防ぐ職場の境界線.pdf', '15ページ・図解スライド資料')" class="w-full py-2.5 text-center bg-creamDark text-navy text-sm font-bold rounded-xl hover:bg-navy/10 transition">
+              このページでプレビュー
+            </button>
+          </div>
+        </div>
+
+        <!-- PDF 2 -->
+        <div class="bg-white rounded-2xl p-6 flex flex-col justify-between shadow-sm border border-navy/10">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-sageLight text-sage text-xs font-bold mb-3 border border-sage/25">13ページ・漫画教材</span>
+            <h3 class="font-serif font-bold text-lg text-navy mb-2">善意で線を越えない4つのステップ.pdf</h3>
+            <p class="text-sm text-muted mb-5">佐伯課長と森川さんのやり取りを、親しみやすいフルカラー漫画で学べる教材です。</p>
+          </div>
+          <div class="flex flex-col gap-2">
+            <a href="善意で線を越えない4つのステップ.pdf" target="_blank" class="w-full py-2.5 text-center bg-navy text-white text-sm font-bold rounded-xl hover:bg-navyLight transition">
+              別タブでPDFを開く
+            </a>
+            <button onclick="openPdfModal('善意で線を越えない4つのステップ.pdf', '13ページ・漫画教材')" class="w-full py-2.5 text-center bg-creamDark text-navy text-sm font-bold rounded-xl hover:bg-navy/10 transition">
+              このページでプレビュー
+            </button>
+          </div>
+        </div>
+
+        <!-- PDF 3 -->
+        <div class="bg-white rounded-2xl p-6 flex flex-col justify-between shadow-sm border border-navy/10">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-navy/10 text-navy text-xs font-bold mb-3">44ページ・解説テキスト本編</span>
+            <h3 class="font-serif font-bold text-lg text-navy mb-2">バウンダリとハラスメント.pdf</h3>
+            <p class="text-sm text-muted mb-5">心理学の理論背景から管理職研修のワーク集まで網羅した解説本編です。</p>
+          </div>
+          <div class="flex flex-col gap-2">
+            <a href="バウンダリとハラスメント.pdf" target="_blank" class="w-full py-2.5 text-center bg-navy text-white text-sm font-bold rounded-xl hover:bg-navyLight transition">
+              別タブでPDFを開く
+            </a>
+            <button onclick="openPdfModal('バウンダリとハラスメント.pdf', '44ページ・解説テキスト本編')" class="w-full py-2.5 text-center bg-creamDark text-navy text-sm font-bold rounded-xl hover:bg-navy/10 transition">
+              このページでプレビュー
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Self-Check Diagnostic (10 items) -->
+  <section id="check" class="py-16 md:py-24 bg-white border-t border-navy/5">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 reveal">
+      <div class="text-center mb-10">
+        <span class="text-sage text-xs sm:text-sm font-bold tracking-widest uppercase">SELF CHECK</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2">
+          境界認識力セルフチェック（全10問）
+        </h2>
+        <p class="text-muted mt-3 text-sm sm:text-base">
+          この1か月を振り返って、当てはまるものにチェックを入れてください。
+        </p>
+      </div>
+
+      <div class="bg-cream rounded-3xl p-6 sm:p-10 shadow-sm border border-navy/10">
+        <form id="quiz-form" class="space-y-3">
+          <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white hover:bg-sageLight/50 cursor-pointer transition border border-navy/5">
+            <input type="checkbox" name="q" value="STEP1 気づく" class="mt-1 w-4 h-4 accent-sage">
+            <span class="text-sm sm:text-base"><strong class="text-navy mr-1">1.</strong>自分の一言が、相手にどれくらい重く響くかを考えずに話したことがある</span>
+          </label>
+          <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white hover:bg-sageLight/50 cursor-pointer transition border border-navy/5">
+            <input type="checkbox" name="q" value="STEP1 気づく" class="mt-1 w-4 h-4 accent-sage">
+            <span class="text-sm sm:text-base"><strong class="text-navy mr-1">2.</strong>仕事と関係のない私的なことを、相手から話していないのにたずねたことがある</span>
+          </label>
+          <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white hover:bg-sageLight/50 cursor-pointer transition border border-navy/5">
+            <input type="checkbox" name="q" value="STEP1 気づく" class="mt-1 w-4 h-4 accent-sage">
+            <span class="text-sm sm:text-base"><strong class="text-navy mr-1">3.</strong>自分の不安やいら立ちを、指導という形で相手にぶつけたことがある</span>
+          </label>
+          <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white hover:bg-sageLight/50 cursor-pointer transition border border-navy/5">
+            <input type="checkbox" name="q" value="STEP2 たずねる" class="mt-1 w-4 h-4 accent-sage">
+            <span class="text-sm sm:text-base"><strong class="text-navy mr-1">4.</strong>相手の意図を聞く前に、自分の結論を伝えたことがある</span>
+          </label>
+          <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white hover:bg-sageLight/50 cursor-pointer transition border border-navy/5">
+            <input type="checkbox" name="q" value="STEP2 たずねる" class="mt-1 w-4 h-4 accent-sage">
+            <span class="text-sm sm:text-base"><strong class="text-navy mr-1">5.</strong>頼まれていないのに助言をしたことがある</span>
+          </label>
+          <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white hover:bg-sageLight/50 cursor-pointer transition border border-navy/5">
+            <input type="checkbox" name="q" value="STEP2 たずねる" class="mt-1 w-4 h-4 accent-sage">
+            <span class="text-sm sm:text-base"><strong class="text-navy mr-1">6.</strong>「大丈夫だよね？」のように、相手が「はい」としか言えない聞き方をしたことがある</span>
+          </label>
+          <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white hover:bg-sageLight/50 cursor-pointer transition border border-navy/5">
+            <input type="checkbox" name="q" value="STEP3 待つ" class="mt-1 w-4 h-4 accent-sage">
+            <span class="text-sm sm:text-base"><strong class="text-navy mr-1">7.</strong>相手が黙っているのを、納得したと受け取ったことがある</span>
+          </label>
+          <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white hover:bg-sageLight/50 cursor-pointer transition border border-navy/5">
+            <input type="checkbox" name="q" value="STEP3 待つ" class="mt-1 w-4 h-4 accent-sage">
+            <span class="text-sm sm:text-base"><strong class="text-navy mr-1">8.</strong>相手が考えている途中で、答えを急かしたことがある</span>
+          </label>
+          <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white hover:bg-sageLight/50 cursor-pointer transition border border-navy/5">
+            <input type="checkbox" name="q" value="STEP4 委ねる" class="mt-1 w-4 h-4 accent-sage">
+            <span class="text-sm sm:text-base"><strong class="text-navy mr-1">9.</strong>相手の担当範囲のことを、自分の判断で決めてしまったことがある</span>
+          </label>
+          <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white hover:bg-sageLight/50 cursor-pointer transition border border-navy/5">
+            <input type="checkbox" name="q" value="STEP4 委ねる" class="mt-1 w-4 h-4 accent-sage">
+            <span class="text-sm sm:text-base"><strong class="text-navy mr-1">10.</strong>自分の助言を採用しなかった相手に、不満を感じたことがある</span>
+          </label>
+
+          <div class="pt-5 text-center">
+            <button type="button" onclick="checkQuiz()" class="px-8 py-3.5 bg-navy text-white font-bold rounded-full hover:bg-navyLight transition shadow-md">
+              診断結果を見る
+            </button>
+          </div>
+        </form>
+
+        <div id="quiz-result" class="hidden mt-6 p-6 rounded-2xl bg-sageLight border border-sage/30 text-center">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Footer -->
+  <footer class="bg-navy text-white py-14 text-center">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="max-w-sm mx-auto boundary-line boundary-line-glow rounded-full mb-8"></div>
+      <p class="font-serif text-lg sm:text-xl leading-relaxed mb-6">
+        「線を引くことは、相手を遠ざけることではありません。<br class="hidden sm:inline">
+        お互いの領域を尊重するからこそ、安心して近づくことができます。」
+      </p>
+      <p class="text-xs text-white/60">
+        「その線、見えていますか？」〜「良かれと思って」を防ぐ職場の境界線〜
+      </p>
+    </div>
+  </footer>
+
+  <!-- PDF Preview Modal -->
+  <div id="pdf-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl w-full max-w-5xl h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-3.5 bg-navy text-white flex items-center justify-between">
+        <div>
+          <span id="pdf-modal-subtitle" class="text-xs text-white/70 block"></span>
+          <h3 id="pdf-modal-title" class="font-bold text-sm sm:text-base"></h3>
+        </div>
+        <button onclick="closePdfModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-lg transition">
+          ×
+        </button>
+      </div>
+      <iframe id="pdf-iframe" src="" class="w-full flex-1 bg-creamDark border-0"></iframe>
+    </div>
+  </div>
+
+  <script>
+    // 4 Boundaries Data
+    const boundariesData = {
+      physical: {
+        title: '① 身体の境界（Physical）',
+        desc: '体のまわりの距離や接触に関する境界です。自分が平気な距離でも、相手は不快に感じていることがあります。',
+        ok: '仕事上必要な距離での会話、安全確保のための声かけ',
+        ng: '許可のない接触（肩をたたく等）、背後から画面をのぞき込む、必要以上の接近',
+        tip: '一言：「少し近いかな？大丈夫？」'
+      },
+      psychological: {
+        title: '② 心理（人格）の境界（Psychological）',
+        desc: '考え方、感じ方、価値観、人格そのものに関わる境界です。指摘すべきは「行動・成果」であり、人格ではありません。',
+        ok: '行動や成果についての具体的な指摘（例：根拠の補足、期限の確認）',
+        ng: '人格の評価（「だから君はだめだ」）、気持ちの決めつけ（「気にしてないよね」）',
+        tip: '一言：「資料の構成について、具体的に確認させてほしい」'
+      },
+      role: {
+        title: '③ 役割の境界（Role）',
+        desc: '誰が何を決め、誰が何に責任を持つのかという境界です。自律性を守ることが意欲につながります。',
+        ok: '目的・期限・品質の明示、必要な助言',
+        ng: '進め方の細部の強制、頼まれていないのに仕事を引き取る「お節介」',
+        tip: '一言：「目的と期限はこれ。進め方は任せるよ」'
+      },
+      information: {
+        title: '④ 情報の境界（Information）',
+        desc: '私生活、体調・病名、家族の事情などに関わる境界です。誰にどこまで話すかは本人が決める権利があります。',
+        ok: '業務に必要な範囲の確認（例：今日の勤務に支障がないか、調整が必要か）',
+        ng: '病名の詮索、私生活の聞き出し、本人の了解なく周囲に広めること',
+        tip: '一言：「仕事として必要なことだけ確認させてね」'
+      }
+    };
+
+    function renderBoundary(key) {
+      const data = boundariesData[key];
+      const container = document.getElementById('boundary-content');
+      container.innerHTML = `
+        <div class="mb-6">
+          <h3 class="font-serif text-2xl font-bold text-navy mb-2">${data.title}</h3>
+          <p class="text-muted text-sm sm:text-base">${data.desc}</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4 mb-5">
+          <div class="p-5 rounded-2xl bg-sageLight border border-sage/25">
+            <div class="text-xs font-bold text-sage mb-2">○ 業務として踏み込んでよい範囲</div>
+            <p class="text-sm sm:text-base text-ink font-medium">${data.ok}</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-terracottaLight border border-terracotta/25">
+            <div class="text-xs font-bold text-terracotta mb-2">× 相手の領域（踏み込んではいけない範囲）</div>
+            <p class="text-sm sm:text-base text-ink font-medium">${data.ng}</p>
+          </div>
+        </div>
+        <div class="inline-block px-4 py-2 rounded-full bg-creamDark text-navy text-xs sm:text-sm font-bold">
+          ${data.tip}
+        </div>
+      `;
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.className = 'tab-btn px-5 py-2.5 rounded-full text-sm font-bold transition bg-white text-navy border border-navy/15 hover:bg-creamDark';
+        });
+        btn.className = 'tab-btn px-5 py-2.5 rounded-full text-sm font-bold transition bg-navy text-white shadow-sm';
+        renderBoundary(btn.dataset.tab);
+      });
+    });
+    renderBoundary('physical');
+
+    // Video Chapter Jump
+    function jumpVideo(seconds) {
+      const video = document.getElementById('mainVideo');
+      video.currentTime = seconds;
+      video.play().catch(() => {});
+    }
+
+    // PDF Modal
+    function openPdfModal(filename, subtitle) {
+      document.getElementById('pdf-modal-title').textContent = filename;
+      document.getElementById('pdf-modal-subtitle').textContent = subtitle;
+      document.getElementById('pdf-iframe').src = filename;
+      const modal = document.getElementById('pdf-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePdfModal() {
+      const modal = document.getElementById('pdf-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('pdf-iframe').src = '';
+    }
+
+    // 10-item Self-check Quiz
+    function checkQuiz() {
+      const checked = Array.from(document.querySelectorAll('#quiz-form input[name="q"]:checked'));
+      const resultBox = document.getElementById('quiz-result');
+      resultBox.classList.remove('hidden');
+
+      if (checked.length === 0) {
+        resultBox.innerHTML = `
+          <p class="font-bold text-navy mb-1">チェックがつきませんでした（0 / 10）</p>
+          <p class="text-sm text-muted">意識が高い一方、「透明性の錯覚（自分の意図は伝わっているはず）」にも気をつけましょう。信頼できる同僚にフィードバックを求めてみるのもおすすめです。</p>
+        `;
+        return;
+      }
+
+      const counts = {
+        'STEP1 気づく': 0,
+        'STEP2 たずねる': 0,
+        'STEP3 待つ': 0,
+        'STEP4 委ねる': 0
+      };
+      checked.forEach(input => {
+        counts[input.value] = (counts[input.value] || 0) + 1;
+      });
+      const focusStep = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
+
+      resultBox.innerHTML = `
+        <p class="text-xs font-bold text-sage mb-1">チェック数：${checked.length} / 10 — いま意識すべき重点ステップ</p>
+        <p class="font-serif text-2xl font-bold text-navy mb-3">【 ${focusStep} 】</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs mb-4">
+          <div class="bg-white p-2 rounded-lg border border-navy/10">気づく: <strong>${counts['STEP1 気づく']}</strong> / 3</div>
+          <div class="bg-white p-2 rounded-lg border border-navy/10">たずねる: <strong>${counts['STEP2 たずねる']}</strong> / 3</div>
+          <div class="bg-white p-2 rounded-lg border border-navy/10">待つ: <strong>${counts['STEP3 待つ']}</strong> / 2</div>
+          <div class="bg-white p-2 rounded-lg border border-navy/10">委ねる: <strong>${counts['STEP4 委ねる']}</strong> / 2</div>
+        </div>
+        <p class="text-sm text-ink/90">印がついたことは、気づけているしるしです。まずは明日の職場で「${focusStep}」から試してみましょう。</p>
+      `;
+    }
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
